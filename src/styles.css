@@ -1,0 +1,226 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lilac: var(--lilac);
+  --color-sand: var(--sand);
+  --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(99% 0.002 160);
+  --foreground: oklch(24% 0.025 160);
+  --card: oklch(99.5% 0.002 160);
+  --card-foreground: oklch(24% 0.025 160);
+  --popover: oklch(99.5% 0.002 160);
+  --popover-foreground: oklch(24% 0.025 160);
+  --primary: oklch(36% 0.065 173);
+  --primary-foreground: oklch(99% 0.002 160);
+  --secondary: oklch(95% 0.014 160);
+  --secondary-foreground: oklch(30% 0.05 173);
+  --muted: oklch(95% 0.01 160);
+  --muted-foreground: oklch(47% 0.025 160);
+  --accent: oklch(65% 0.16 28);
+  --accent-foreground: oklch(99% 0.002 160);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-foreground: oklch(98% 0 0);
+  --border: oklch(88% 0.015 160);
+  --input: oklch(88% 0.015 160);
+  --ring: oklch(36% 0.065 173);
+  --gold: oklch(74% 0.13 80);
+  --cream: oklch(97% 0.02 85);
+  --mint: oklch(95% 0.02 160);
+  --sky: oklch(92% 0.04 235);
+  --lilac: oklch(94% 0.025 310);
+  --sand: oklch(87% 0.09 80);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(99% 0.002 160);
+  --sidebar-foreground: oklch(24% 0.025 160);
+  --sidebar-primary: oklch(36% 0.065 173);
+  --sidebar-primary-foreground: oklch(99% 0.002 160);
+  --sidebar-accent: oklch(95% 0.014 160);
+  --sidebar-accent-foreground: oklch(24% 0.025 160);
+  --sidebar-border: oklch(88% 0.015 160);
+  --sidebar-ring: oklch(36% 0.065 173);
+  --hero-overlay: linear-gradient(90deg, oklch(18% 0.025 160 / 0.88), oklch(18% 0.025 160 / 0.5) 55%, oklch(18% 0.025 160 / 0.12)), linear-gradient(0deg, oklch(18% 0.025 160 / 0.65), transparent 35%);
+  --cover-overlay: linear-gradient(90deg, oklch(22% 0.045 173 / 0.94), oklch(22% 0.045 173 / 0.7) 55%, oklch(22% 0.045 173 / 0.28));
+  --speech-shadow: 0 12px 36px oklch(20% 0.03 173 / 0.2);
+  --feature-shadow: 0 16px 40px -28px oklch(20% 0.03 173 / 0.35);
+  --school-wash: linear-gradient(125deg, oklch(94% 0.038 230), oklch(97% 0.018 170) 48%, oklch(99% 0.004 210) 73%, oklch(93% 0.035 155));
+  --bac-wash: linear-gradient(115deg, oklch(90% 0.045 230), oklch(96% 0.03 160) 65%, oklch(98% 0.008 210));
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility bg-hero-overlay { background-image: var(--hero-overlay); }
+@utility shadow-feature { box-shadow: var(--feature-shadow); }
+@utility eyebrow { font-size: 0.72rem; letter-spacing: 0; text-transform: uppercase; color: var(--accent); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@utility animate-fade-up { animation: fade-up 0.8s ease both; }
+@layer base { body { font-family: var(--font-sans); } }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+@utility animate-slide-in { animation: slide-in 0.35s ease both; }
+@keyframes wave { 0%, 100% { transform: rotate(0deg) translateY(0); } 25% { transform: rotate(-3deg) translateY(-4px); } 75% { transform: rotate(3deg) translateY(-2px); } }
+@utility animate-wave { animation: wave 2.4s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@utility animate-marquee { animation: marquee 40s linear infinite; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { letter-spacing: 0; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--gold); color: var(--foreground); }
+}
+
+.home-cover {
+  position: relative;
+  height: min(680px, calc(100svh - 124px));
+  min-height: 460px;
+  overflow: hidden;
+  border-bottom: 4px solid var(--gold);
+}
+.home-cover > img { object-position: center 42%; }
+.school-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px 20px;
+  gap: 24px;
+}
+.school-facts > div { border-bottom: 2px solid var(--gold); padding-bottom: 16px; }
+.school-facts strong { display: block; color: var(--primary); font: 600 30px var(--font-serif); }
+.school-facts span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted-foreground); }
+.page-cover { position: relative; overflow: hidden; border-bottom: 4px solid var(--gold); }
+.page-cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.page-cover-shade { position: absolute; inset: 0; background-image: var(--cover-overlay); }
+.page-cover .text-muted-foreground { color: var(--gold); }
+.school-content { position: relative; isolation: isolate; background-image: var(--school-wash); }
+.school-content:has(.page-cover)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/images/batiment.jpg");
+  background-size: 1400px auto;
+  background-position: center top;
+   opacity: 0.025;
+  pointer-events: none;
+}
+.values-band { background: var(--sky); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.visit-band { background: var(--primary); color: var(--primary-foreground); border-top: 3px solid var(--gold); }
+.contact-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 20px 4px; border-bottom: 1px solid var(--border); transition: border-color .2s; }
+.contact-row:hover { border-color: var(--accent); }
+.guide-scene { position: fixed; bottom: 92px; right: 16px; z-index: 30; display: grid; grid-template-columns: 90px minmax(0, 285px); align-items: start; gap: 8px; max-width: calc(100vw - 24px); pointer-events: none; }
+.guide-character { width: 90px; height: 220px; object-fit: contain; object-position: top; }
+.speech-bubble { position: relative; margin-top: 2px; background: var(--card); color: var(--card-foreground); border: 1px solid var(--gold); border-radius: 8px; padding: 22px 18px 18px; box-shadow: var(--speech-shadow); pointer-events: auto; }
+.speech-bubble::before { content: ""; position: absolute; top: 28px; left: -10px; width: 18px; height: 18px; background: var(--card); border-left: 1px solid var(--gold); border-bottom: 1px solid var(--gold); transform: rotate(45deg); }
+.speech-bubble > p { position: relative; }
+.formation-step { border-bottom: 1px solid var(--border); }
+.formation-step:last-child { border-bottom: 0; }
+.formation-number { color: var(--muted-foreground); }
+.formation-photo::before { content: ""; position: absolute; inset: 16px -12px -12px 16px; border: 1px solid var(--primary); border-radius: 4px; opacity: .35; }
+.bac-band { background-image: var(--bac-wash); border-block: 1px solid var(--border); }
+.bac-details > div { border-top: 2px solid var(--primary); padding-top: 22px; }
+@media (min-width: 768px) { .formation-step:nth-child(even) .formation-copy { order: 2; } .formation-step:nth-child(even) .formation-photo { order: 1; } }
+@media (max-width: 639px) { .home-cover { min-height: 420px; } .guide-scene { grid-template-columns: 55px minmax(0, 1fr); width: calc(100vw - 24px); max-width: 340px; } .formation-photo::before { inset: 10px -6px -6px 10px; } }
+@media (max-width: 639px) {
+  .school-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .guide-scene { right: 12px; grid-template-columns: 65px minmax(0, 250px); gap: 5px; }
+  .guide-character { width: 65px; height: 180px; }
+  .speech-bubble { padding: 20px 14px 14px; }
+  .speech-bubble p { font-size: 12px; }
+  .speech-bubble::before { top: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .animate-marquee { animation: none; }
+}
